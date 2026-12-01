@@ -836,3 +836,23 @@ function finalTempo(){
     document.getElementById('tempoLevado').innerHTML = 'Tempo preso na sala: ' + document.getElementById('timer-universal').innerHTML;
     document.getElementById('fim').classList.remove('escondida');
 }
+
+//PROJETO PHP - INTEGRAÇÃO COM BANCO E BACKEND
+
+let nome = "Teste"; //provisório
+async function enviarTempo(nome, min, seg) {
+    const resposta = await fetch("http://localhost:8000/backend/placar.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            nome: nome,
+            min: min,
+            seg: seg,
+        }),
+    })
+
+    const dados = await resposta.json();
+    return dados;
+}
