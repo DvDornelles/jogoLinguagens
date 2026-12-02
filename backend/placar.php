@@ -1,7 +1,7 @@
 <?php
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *'); // trocar para o link do jogo da vercel
+header('Access-Control-Allow-Origin: https://jogolinguagens.vercel.app');
 header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 
@@ -10,24 +10,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { // caso o navegador queira saber
     exit;
 }
 
+$host = 'sql303.infinityfree.com';
+$port = '3306';
+$db   = 'if0_43595737_placardoeliot'; // coloque o nome completo criado no botão + Create Database
+$user = 'if0_43595737';
+$pass = 'Mi221210';
+
 try {
-    $pdo = new PDO( // cria a ponte com o banco. PDO é uma classe, isso é o constructor dela. __DIR__ é o caminho do arquivo php atual.
-        'sqlite:' . __DIR__ . '/placar.sqlite',
-        null,
-        null,
+    $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4";
+    $pdo = new PDO($dsn, $user, $pass,
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]
+        ]// cria a ponte com o banco. PDO é uma classe, isso é o constructor dela.
     );
 
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS timer (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nome TEXT NOT NULL,
-            seg INTEGER NOT NULL,
-            min INTEGER NOT NULL,
-            data TEXT DEFAULT (datetime('now', 'localtime'))
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            nome VARCHAR(60) NOT NULL,
+            seg INT NOT NULL,
+            min INT NOT NULL,
+            data VARCHAR TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     ");
 
