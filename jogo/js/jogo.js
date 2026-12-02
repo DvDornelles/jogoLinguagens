@@ -850,7 +850,7 @@ function finalTempo(){
 let nome = "Teste"; // provisório
 
 async function enviarTempo(nome, min, seg) {
-    const resposta = await fetch("https://backendeliotmuskito.freedev.app/placar.php", {
+    const resposta = await fetch("https://localhost:8000/placar.php", {
         method: "POST",
         headers: {
             "Content-Type": "text/plain;charset=UTF-8",
