@@ -622,45 +622,53 @@ function construirBomba(){
 
 let explosao
 let som_boom = new Audio("../audio/explosao.mp3")
-function finalJogo(){
+async function finalJogo() {
     let tempo = 5;
-    if(!estadoJogo.finalizando){
-        estadoJogo.finalizando = true
-        explosao = setInterval(function(){
+    if (!estadoJogo.finalizando) {
+        estadoJogo.finalizando = true;
+        explosao = setInterval(async function () {
             document.getElementById('retorno').innerHTML = `
                 <p>${tempo}</p>
-            `
-            tempo--
-            if(tempo === 2){
+            `;
+            tempo--;
+            if (tempo === 2) {
                 som_boom.play();
             }
-            if(tempo < 1){
+            if (tempo < 1) {
                 clearInterval(explosao);
                 document.getElementById('retorno').innerHTML = `
-                <p>BOOOOOOOOOOMMMM!!!</p>
-                `
+                    <p>BOOOOOOOOOOMMMM!!!</p>
+                `;
                 clearInterval(timer);
+
                 let textoFinal;
-                if(document.getElementById('painelPortaPopUp').classList.contains('painel-porta-aberto')){
+                const fugiuComSucesso = !document.getElementById('painelPortaPopUp').classList.contains('painel-porta-aberto');
+
+                if (!fugiuComSucesso) {
                     textoFinal = `
                         <p>Você conseguiu contruir a bomba relógio, a fuga parecia imediata. Porém, você se esqueceu de fechar o compartimento em que a bomba foi colocada, explodindo você e tudo que estava dentro da sala...</p>
-                    `
-                } else{
+                    `;
+                } else {
                     textoFinal = `
                         <p>Construindo e explodindo a bomba relógio, você conseguiu arrebentar o circuito que trancava a porta. Dessa forma, você fugiu do prédio velho e úmido, mas nunca irá saber com certeza quem ou o que trancou você ali... </p>
-                    `
+                    `;
+
+                    // Envia o tempo apenas quando o jogador realmente escapa
+                    const dadosPlacar = await enviarTempo(nome, min, seg);
+                    console.log('Retorno do placar:', dadosPlacar);
                 }
+
                 document.getElementById('fim').classList.remove('escondida');
                 document.getElementById('qualFinal').innerHTML = textoFinal;
                 document.getElementById('tempoLevado').innerHTML = 'Tempo preso na sala: ' + document.getElementById('timer-universal').innerHTML;
             }
-        }, 1000)
-    } else{
+        }, 1000);
+    } else {
         clearInterval(explosao);
-        estadoJogo.finalizando = false
+        estadoJogo.finalizando = false;
         document.getElementById('retorno').innerHTML = `
             <p>Bomba pausada.</p>
-        `
+        `;
         som_boom.pause();
         som_boom.currentTime = 0;
     }
