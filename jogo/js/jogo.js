@@ -847,19 +847,20 @@ function finalTempo(){
 
 //PROJETO PHP - INTEGRAÇÃO COM BANCO E BACKEND
 
-let nome = "Teste"; //provisório
+let nome = "Teste"; // provisório
+
 async function enviarTempo(nome, min, seg) {
     const resposta = await fetch("https://backendeliotmuskito.freedev.app/placar.php", {
         method: "POST",
         headers: {
-            "Content-Type": "application/json",
+            "Content-Type": "text/plain;charset=UTF-8",
         },
         body: JSON.stringify({
             nome: nome,
             min: min,
             seg: seg,
         }),
-    })
+    });
 
     const dados = await resposta.json();
     return dados;
