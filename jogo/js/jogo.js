@@ -850,10 +850,10 @@ function finalTempo(){
 let nome = "Teste"; // provisório
 
 async function enviarTempo(nome, min, seg) {
-    const resposta = await fetch("https://localhost:8000/placar.php", {
+    const resposta = await fetch("http://localhost:8000/backend/placar.php", {
         method: "POST",
         headers: {
-            "Content-Type": "text/plain;charset=UTF-8",
+            "Content-Type": "application/json;charset=UTF-8",
         },
         body: JSON.stringify({
             nome: nome,
