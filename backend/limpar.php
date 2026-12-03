@@ -5,6 +5,7 @@ $pdo = new PDO('sqlite:' . __DIR__ . '/banco.sqlite', null, null, [
 ]);
 
 $apagados = $pdo->exec("DELETE FROM placar WHERE LOWER(nome) = 'teste'");
+$apagados += $pdo->exec("DELETE FROM placar WHERE LOWER(nome) = 'davi'");
 
 echo $apagados;
 
