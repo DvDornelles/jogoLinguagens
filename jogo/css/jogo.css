@@ -466,3 +466,24 @@ a{
 a:hover{
     cursor: pointer;
 }
+
+#formNome{
+    position: absolute;
+    top: 250px;
+    border: 1px dashed;
+}
+
+#enviaDados {
+    border: #33ff77 1px solid;
+    border-radius: 10px;
+    background-color: #34495e;
+    color:#33ff77
+}
+
+#inputEnviaDados{
+    border: #33ff77 1px solid;
+    border-radius: 10px;
+    color: white;
+    background-color: #000;
+    padding: 0 0 0 10px;
+}

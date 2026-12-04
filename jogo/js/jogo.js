@@ -652,10 +652,7 @@ async function finalJogo() {
                     textoFinal = `
                         <p>Construindo e explodindo a bomba relógio, você conseguiu arrebentar o circuito que trancava a porta. Dessa forma, você fugiu do prédio velho e úmido, mas nunca irá saber com certeza quem ou o que trancou você ali... </p>
                     `;
-
-                    // Envia o tempo apenas quando o jogador realmente escapa
-                    const dadosPlacar = await enviarTempo(nome, min, seg);
-                    console.log('Retorno do placar:', dadosPlacar);
+                    document.getElementById('formNome').classList.remove('escondida');
                 }
 
                 document.getElementById('fim').classList.remove('escondida');
@@ -847,8 +844,6 @@ function finalTempo(){
 
 //PROJETO PHP - INTEGRAÇÃO COM BANCO E BACKEND
 
-let nome = "Teste"; // provisório
-
 async function enviarTempo(nome, min, seg) {
     const resposta = await fetch("http://localhost:8000/backend/placar.php", {
         method: "POST",
@@ -864,4 +859,11 @@ async function enviarTempo(nome, min, seg) {
 
     const dados = await resposta.json();
     return dados;
+}
+
+async function enviarDados(){
+    let nome = document.getElementById('inputEnviaDados').value;
+    const dadosPlacar = await enviarTempo(nome, min, seg);
+    console.log('Retorno do placar:', dadosPlacar);
+    document.getElementById('formNome').classList.add('escondida');
 }
